@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+sqlalchemy>=2,<3
+alembic
+psycopg[binary,pool]
+pgvector
+argon2-cffi
+python-dotenv
+pydantic-settings
+langgraph
+langgraph-checkpoint-postgres
+google-genai
