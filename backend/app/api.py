@@ -83,9 +83,10 @@ def save_roadmap(db, venture_id, output, previous=None):
 
 
 def transaction_totals(db, venture_id):
+    kind = Transaction.payload["kind"].astext.label("kind")
     totals = db.execute(
-        select(Transaction.payload["kind"].astext, func.sum(Transaction.payload["amount"].astext.cast(Numeric)))
-        .where(Transaction.venture_id == venture_id).group_by(Transaction.payload["kind"].astext)
+        select(kind, func.sum(Transaction.payload["amount"].astext.cast(Numeric)))
+        .where(Transaction.venture_id == venture_id).group_by("kind")
     ).all()
     indexed = dict(totals)
     return {"sales": amount(indexed.get("sale", Decimal(0))), "expenses": amount(indexed.get("expense", Decimal(0)))}

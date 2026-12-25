@@ -1,14 +1,16 @@
 # Progress
 
-## Foundation and first integrated build
+## Release candidate
 
-- PASS: Initial Alembic migration applied to local pgvector PostgreSQL. PostgreSQL LangGraph checkpoint tables initialized. Knowledge dataset validation passed for 22 records. Initial publication wrote 22 and repeated publication skipped all 22.
-- PASS: Locked Python environment installed on Windows. Backend import checks and 9 targeted Decimal finance tests passed. Vite production build passed with a large-bundle warning. Icon assets were created after the initial build and need inclusion in the next build.
-- PASS: Configured key resolved both Gemini generation and embedding model metadata. Project owner confirmed their shared project is Free tier with billing disabled and authorized synthetic-only live calls. Application caps are 7 shared calls/minute, 75/day, 45/day per subject and 22,000 reserved tokens/minute. One synthetic extraction validated. One less-specific probe returned an invalid response. Stored vector count reached 22 during resumable ingestion.
-- PARTIAL: All six module routes and UI are implemented. Full API/browser journeys, genuine hybrid query, multimodal speech, prompt safety, cross-user isolation, restart/offline persistence and reproducible release validation remain.
-- NOT STARTED: Verified submission media and publication. External publication and submission require explicit authorization.
+- PASS: Fresh PostgreSQL migration, checkpoint setup, 22 reviewed records published and 22 skipped on re-ingestion. Live embedding ingestion stored 22 Gemini Embedding 2 vectors with 768 dimensions. Hybrid search and cached query-vector reuse were observed.
+- PASS: Live synthetic Marathi founder journey across the six modules. Six launch artifacts generated. One recorded synthetic sale and completed task survived an approved roadmap replacement. Live Hindi onboarding paused before saving and resumed after application and database restarts.
+- PASS: 30 pytest tests on a separate database, 2 Vitest tests, 4 desktop and mobile Chrome Playwright checks. Two finance-page axe runs reported zero serious or critical violations. The production frontend and local multi-stage container built successfully. Saved-copy offline reload and removal passed.
+- PASS: Original local presentation rendered across 9 slides. Subtitle and PowerPoint package validation passed. Captioned local MP4 decoded successfully. Duration 3:37.24, size 4,181,985 bytes.
+- PARTIAL: Chrome detected the speech API and exercised microphone initiation and typed fallback. The synthetic microphone check did not produce a transcript. Physical microphone and regional speech accuracy need manual verification.
+- PARTIAL: Corpus is a 22-record reviewed prototype. Application channels and document requirements have incomplete coverage in some records. One initial English structured-output probe failed validation. See [Evaluation](EVALUATION.md).
+- BLOCKED: External source link pending explicit publication authorization. Detailed private organizer requirements and repository access rules need owner verification before submission.
 - DEFERRED: Cloud deployment.
 
-Git checkpoint: run `git log -1 --oneline` and `git status --short`. The local .env and virtual environment are ignored.
+Run `git log -1 --oneline` and `git status --short` for the current checkpoint. The first integrated source checkpoint was 23b8089. Exact release source and media outputs are recorded in [Local release](LOCAL_RELEASE.md).
 
-Resume from the repository root. Check `docker compose ps db`. Build with `npm --prefix frontend run build`. Start FastAPI from backend using `..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8080 --no-access-log`. Check `/health/ready`; exercise the synthetic founder journey and capture validation results before declaring a release.
+To resume local use, run `docker compose up -d --wait app` and open `http://localhost:8080`. For the outstanding microphone check, open the founder conversation or venture assistant in Chrome, select a locale, speak a short synthetic sentence and confirm that a transcript appears for review before sending. Use only synthetic inputs. Publication and submission require separate authorization.

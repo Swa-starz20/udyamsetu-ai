@@ -1,0 +1,14 @@
+[
+  {"persona":"Rural Maharashtra woman starting micro food processing","query":"सूक्ष्म अन्न प्रक्रिया","target":"pmfme"},
+  {"persona":"Traditional artisan","query":"पीएम विश्वकर्मा कारागीर","target":"vishwakarma"},
+  {"persona":"Urban home-based clothing business","query":"Womaniya women sellers","target":"womaniya"},
+  {"persona":"Maharashtra SHG member","query":"उमेद बचत गट","target":"umed"},
+  {"persona":"Existing microenterprise exploring a loan","query":"MUDRA microenterprise loan","target":"pmmy"},
+  {"persona":"Technology startup founder","query":"DPIIT startup recognition","target":"dpiit"},
+  {"persona":"Founder outside Maharashtra","query":"rural self employment RSETI","target":"rseti"},
+  {"persona":"Founder with incomplete eligibility information","query":"उद्यम नोंदणी","target":"udyam"},
+  {"persona":"Founder with insufficient collateral","query":"CGTMSE credit guarantee","target":"cgtmse"},
+  {"persona":"Marathi speaking prospective founder","query":"मुख्यमंत्री रोजगार निर्मिती कार्यक्रम","target":"cmegp"},
+  {"persona":"Hindi speaking founder looking for advice","query":"मार्ग स्टार्टअप मार्गदर्शन","target":"maarg"},
+  {"persona":"Startup incorporated too long ago for reviewed seed rules","query":"SISFS seed fund","target":"sisfs"}
+]

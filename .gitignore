@@ -10,3 +10,6 @@ dist/
 playwright-report/
 test-results/
 *.log
+*.dump
+/submission/*.mp4
+/submission/*.pptx

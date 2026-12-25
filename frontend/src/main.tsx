@@ -248,13 +248,13 @@ function Session({ languages }: { languages: React.ReactNode }) {
     if (me.data) { setOwner(me.data.id); updateOwner(me.data.id) }
     else if (me.error instanceof ApiError && me.error.status === 401) { setOwner(null); updateOwner(null) }
   }, [me.data, me.error])
-  if (online && me.data) return <WorkspaceShell user={me.data} languages={languages} onLogout={() => {
+  if (online && me.data && owner === me.data.id) return <WorkspaceShell user={me.data} languages={languages} onLogout={() => {
     setOwner(null); updateOwner(null); client.clear()
   }} key={me.data.id} />
   return <><header className="public-bar"><Brand />{languages}</header>
     {!online ? <main id="main" className="main"><div className="notice">{t('You are offline.', 'आप ऑफ़लाइन हैं।', 'तुम्ही ऑफलाइन आहात.')}</div>
       <SavedCopies owner={owner} offline /></main>
-      : me.isPending ? <main className="main"><p role="status">{t('Checking your session…', 'सत्र की जाँच हो रही है…', 'सत्र तपासत आहे…')}</p></main>
+      : me.isPending || me.data ? <main className="main"><p role="status">{t('Checking your session…', 'सत्र की जाँच हो रही है…', 'सत्र तपासत आहे…')}</p></main>
         : <Login onLogin={user => { client.clear(); setOwner(user.id); updateOwner(user.id); client.setQueryData(['me'], user) }} />}
   </>
 }

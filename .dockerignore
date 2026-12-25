@@ -6,3 +6,7 @@
 **/dist
 **/.pytest_cache
 submission/
+.env.*
+**/test-results
+**/playwright-report
+*.dump

@@ -189,7 +189,7 @@ def embedding(value: str, subject: str, *, document: bool = False):
     with Session(engine()) as db:
         cached = db.get(EmbeddingCache, key)
         if cached is not None:
-            return cached.embedding.tolist()
+            return list(cached.embedding)
     result = call(
         lambda: client().models.embed_content(
             model=model, contents=text,

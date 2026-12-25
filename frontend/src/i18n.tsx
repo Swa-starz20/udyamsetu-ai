@@ -13,5 +13,5 @@ export function useMoney() {
   const lang = useContext(Locale)
   return (value: string | number) => new Intl.NumberFormat(locales[lang], {
     style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2,
-  }).format(Number(value))
+  }).format(value as number)
 }
