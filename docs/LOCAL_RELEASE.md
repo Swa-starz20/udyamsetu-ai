@@ -10,7 +10,7 @@ The production-style build serves React assets and /api/v1 from FastAPI. Docker 
 
 Follow [Local setup](LOCAL_SETUP.md) from a clean checkout. It covers secret initialization, image build, migration, checkpoint initialization, corpus publication, optional embeddings, readiness, development and backup recovery. Resume normal local use with `docker compose up -d --wait app`. Check `docker compose exec -T app python -m alembic current` if database readiness fails.
 
-Observed release runtime was Python 3.12.16 in the image, PostgreSQL 17.10 and pgvector 0.8.2. The Windows type-check and frontend build used Node 24.24.0, npm 11.21.3 and Vite 8.4.6. The built and tested app image ID was `sha256:48714b7b4f112bbf68e72b7b131061133e8f44dfefaee153f9baea34b069eafc`. Database revision was 0001.
+Observed release runtime was Python 3.12.16 in the image, PostgreSQL 17.10 and pgvector 0.8.2. The Windows type-check and frontend build used Node 24.24.0, npm 11.21.3 and Vite 8.4.6. The built and tested app image ID was `sha256:48714b7b4f112bbf68e72b7b131061133e8f44dfefaee153f9baea34b069eafc`. Database revision was 0001. A database backup restored into a disposable database and retained 22 schemes, 22 vectors and 75 checkpoints.
 
 ## Observed release checks
 
@@ -34,3 +34,5 @@ Chrome exposed speech recognition and exercised microphone initiation and typed 
 ## GitHub Actions
 
 The same engineering checks are configured as a manual workflow. The private repository uses hosted runners only when manually dispatched after confirming included compute. See [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
+
+The source is published on the [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai) with main as default. The initial publication verified commit `0b107a7acc187298ed3186cb6efaecd49d4f592e` against the local branch. The active Actions workflow initially had zero recorded runs.
