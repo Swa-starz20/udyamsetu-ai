@@ -7,7 +7,7 @@ from langgraph.types import Command, interrupt
 
 from .config import settings
 from .provider import ProviderError, generate, review_text, select_tool
-from .schemas import ArtifactText, AssistantAnswer, Extraction, MarketPlan, Opportunities, RoadmapPlan, SchemeExplanation
+from .schemas import ArtifactText, AssistantAnswer, EnglishFundingNarrative, Extraction, MarketPlan, Opportunities, RoadmapPlan, SchemeExplanation
 
 Intent = Literal["onboarding", "opportunities", "market", "artifact", "roadmap", "adapt", "assistant", "scheme"]
 
@@ -97,13 +97,29 @@ def run_generation(state: State):
     schema, goal = INSTRUCTIONS[intent]
     language = {"en": "English", "hi": "Hindi", "mr": "Marathi"}[state["language"]]
     context = state.get("tool_results", state["context"])
+    if intent == "artifact" and state["language"] == "en" and context.get("artifact_kind") == "funding_proposal":
+        schema = EnglishFundingNarrative
+        goal = (
+            "Draft the proposed venture, use of funds and market testing in plain English. Omit URLs and financial "
+            "figures. Leave out shelf life, storage conditions, refrigeration, nutrition, health benefits and decisions "
+            "about awarding funds. The app adds a separate section covering these assumptions and the saved projections."
+        )
     prompt = (
         f"Output language: {language}. Workflow: {intent}. {goal}\n"
         "Synthetic input JSON:\n" + json.dumps(
             {"context": context, "question": state.get("question", "")}, ensure_ascii=False,
         )
     )
-    output = generate(state["subject"], intent, prompt, schema).model_dump(mode="json")
+    generated = generate(state["subject"], intent, prompt, schema)
+    if isinstance(generated, EnglishFundingNarrative):
+        output = generated.reviewed_narrative()
+        output["sections"].append(
+            "Assumptions to validate: test shelf life and food safety under the intended storage conditions, "
+            "including whether refrigeration is needed. Verify any nutrition claims for the finished product before "
+            "using them. Funding approval is not guaranteed and depends on the funder's independent decision."
+        )
+    else:
+        output = generated.model_dump(mode="json")
     if intent == "onboarding" and output.get("profile"):
         output["profile"]["language"] = state["language"]
     if intent == "scheme" and not set(output["evidence_ids"]) <= set(state.get("evidence_ids", [])):

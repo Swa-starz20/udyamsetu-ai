@@ -1,3 +1,4 @@
+import re
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
@@ -100,6 +101,26 @@ class TransactionInput(Input):
 class ArtifactText(Input):
     title: Short
     sections: list[Paragraph] = Field(min_length=1, max_length=8)
+
+
+_FUNDING_UNVERIFIED = re.compile(
+    r"shelf[\s-]*(?:life|stab)|refrigerat|\bstorage\b|room temperature|cold[\s-]*chain|"
+    r"nutriti|\bhealthy\b|\bhealth benefits?\b|\b(?:approv\w*|guarantee\w*|assur\w*|sanction\w*)\b|"
+    r"\b(?:will receive|will secure funding|will be awarded|funding is secured)\b",
+    flags=re.IGNORECASE,
+)
+
+
+class EnglishFundingNarrative(ArtifactText):
+    """Draft the venture and funding use. The app adds projections and validation assumptions."""
+
+    sections: list[Paragraph] = Field(min_length=1, max_length=7)
+
+    def reviewed_narrative(self) -> dict:
+        # Reserve these topics for the app-authored assumptions, even if the model puts them in its draft.
+        title = "Funding proposal" if _FUNDING_UNVERIFIED.search(self.title) else self.title
+        sections = [section for section in self.sections if not _FUNDING_UNVERIFIED.search(section)]
+        return {"title": title, "sections": sections}
 
 
 class SchemeExplanation(Input):
