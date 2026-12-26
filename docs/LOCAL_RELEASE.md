@@ -2,7 +2,7 @@
 
 **Validated release application source** `0b390945577e135e4e2689d1aa9c3230f2ea4e1d`
 
-**Earlier hosted CI commit** `60ea2476a8ae763c98c0670fe9142ccccb2c618d`
+**Final hosted CI commit** `e4df1b178e93047213d9d06e5fff94d1f143a46b`
 
 **Local entry point** [http://localhost:8080](http://localhost:8080)
 
@@ -37,6 +37,8 @@ The owner confirmed physical microphone transcription in English, Hindi and Mara
 
 ## GitHub Actions
 
-The single authorized standard Linux workflow passed at `60ea2476a8ae763c98c0670fe9142ccccb2c618d`. Job duration was 1m34s, from 06:52:34 to 06:54:08 UTC. The owner-verified included compute had $11.65 remaining at preflight. The 20-minute job cap at $0.006/min allowed up to $0.12 from included compute. Billing settings stayed as configured. [Run 51911792441](https://github.com/Swa-starz20/udyamsetu-ai/actions/runs/51911792441) and [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
+The owner confirmed sufficient included compute and authorized one final run of the existing standard Linux workflow with its 20-minute timeout. It passed on 26 December 2026 at `e4df1b178e93047213d9d06e5fff94d1f143a46b`. The job ran for 1m42s, from 20:01:13 to 20:02:55 UTC. Workflow elapsed time was 1m52s. Existing billing settings and runner configuration were preserved. [Final run 52000960794](https://github.com/Swa-starz20/udyamsetu-ai/actions/runs/52000960794).
 
-The [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai) uses `main` as default. The corrected source and the English funding verification are recorded in release history. The prior hosted CI result above applies to `60ea247`. A final hosted run on the corrected source requires separate owner authorization and confirmed included compute.
+The previous authorized run passed on `60ea2476a8ae763c98c0670fe9142ccccb2c618d` in 1m34s of job time. [Earlier run 51911792441](https://github.com/Swa-starz20/udyamsetu-ai/actions/runs/51911792441).
+
+The [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai) uses `main` as default. The locally validated funding source, final CI commit and final documentation checkpoint share the same application tree. Both artifact hashes above were rechecked at freeze. Development is frozen. Submission remains subject to the administrative checks above and separate authorization.

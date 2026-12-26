@@ -2,6 +2,7 @@
 
 - Working prototype and release evidence are documented in [Local release](../docs/LOCAL_RELEASE.md).
 - Final English funding verification passed. The saved draft matched all three approved projections and treated shelf life, refrigeration and nutrition as assumptions to validate. Funding approval remains at the funder’s discretion.
+- The final [standard Linux CI run](https://github.com/Swa-starz20/udyamsetu-ai/actions/runs/52000960794) passed on `e4df1b178e93047213d9d06e5fff94d1f143a46b`. The release record update leaves the tested application tree intact. Both submission media hashes match.
 - The nine-slide PowerPoint reopened and rendered successfully.
 - The unchanged captioned H.264 MP4 passed full decode and visual spot checks. It runs 3:37.24 and is 4,181,985 bytes.
 - The owner verified physical Chrome transcription in English, Hindi and Marathi, transcript editing and audible playback. Marathi transcription accuracy needs further review.
