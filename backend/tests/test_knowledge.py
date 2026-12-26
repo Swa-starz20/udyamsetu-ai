@@ -5,7 +5,7 @@ from pydantic import ValidationError
 
 from app.knowledge import AssessmentInput, SchemeData, assess, effective_availability, load_records, tokens
 from app.provider import ProviderError, review_text
-from app.schemas import SchemeExplanation
+from app.schemas import Extraction, SchemeExplanation
 from app import workflows
 
 
@@ -45,6 +45,17 @@ def test_invalid_evidence_reference(corpus):
     invalid["rules"][0]["evidence_id"] = "does-not-exist"
     with pytest.raises(ValidationError):
         SchemeData.model_validate(invalid)
+
+
+def test_extraction_requires_exactly_one_result():
+    profile = dict(language="en", region="Maharashtra", setting="rural", skills="Cooking",
+                   experience="2 years", capital="18000", interests="Snacks",
+                   resources="Shared kitchen", weekly_hours=12, constraints="No fridge")
+    with pytest.raises(ValidationError, match="Return either"):
+        Extraction(profile=profile, question="How much time is available?")
+    assert Extraction(profile=None, question="How much time is available?").profile is None
+    assert Extraction(profile=profile, question=None).profile.region == "Maharashtra"
+    assert "exactly one non-null" in Extraction.model_json_schema()["description"]
 
 
 def test_multilingual_query_normalization():

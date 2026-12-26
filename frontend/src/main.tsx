@@ -132,7 +132,7 @@ function Assistant({ venture }: { venture: Venture }) {
   const [question, ask] = useState('')
   const [answer, setAnswer] = useState('')
   const { error, busy, action } = useAction()
-  return <aside className="assistant">
+  return <aside className="assistant" aria-label={t('Venture assistant', 'व्यवसाय सहायक', 'व्यवसाय सहाय्यक')}>
     {open && <Card className="assistant-panel">
       <div className="split"><h2>{t('Ask about your venture', 'अपने व्यवसाय के बारे में पूछें', 'तुमच्या व्यवसायाविषयी विचारा')}</h2>
         <Button kind="quiet" type="button" aria-label={t('Close assistant', 'सहायक बंद करें', 'सहाय्यक बंद करा')} onClick={() => setOpen(false)}><X size={16} aria-hidden /></Button></div>
@@ -184,7 +184,7 @@ function WorkspaceShell({ user, onLogout, languages }: { user: User; onLogout: (
   }
   return <div className="shell">
     <a href="#main" className="skip">{t('Skip to main content', 'मुख्य सामग्री पर जाएँ', 'मुख्य मजकुराकडे जा')}</a>
-    <aside className={`sidebar ${menu ? 'visible' : ''}`}><Brand />
+    <aside className={`sidebar ${menu ? 'visible' : ''}`} aria-label={t('Workspace sidebar', 'कार्यस्थान का पार्श्व भाग', 'कार्यक्षेत्राची बाजूपट्टी')}><Brand />
       <nav aria-label={t('Workspace navigation', 'कार्यक्षेत्र नेविगेशन', 'कार्यक्षेत्र मार्गदर्शन')}>
         {routes.map(([to, Icon, title]) => <NavLink key={to} end={to === '/'} to={to} onClick={() => setMenu(false)}>
           <Icon size={19} aria-hidden />{title}</NavLink>)}

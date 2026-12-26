@@ -41,8 +41,10 @@ class Opportunities(Input):
 
 
 class Extraction(Input):
-    profile: Profile | None
-    question: Short | None
+    """Return both keys with exactly one non-null value."""
+
+    profile: Profile | None = Field(description="A complete profile, or null when asking any follow-up question.")
+    question: Short | None = Field(description="A question about missing information, or null when returning a profile.")
 
     @model_validator(mode="after")
     def result_or_question(self):

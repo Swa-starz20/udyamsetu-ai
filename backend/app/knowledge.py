@@ -285,5 +285,5 @@ def search(db: Session, query: str, *, vector=None, geography=None, category=Non
         results.append({**record.model_dump(mode="json"), "availability": status, "matched_evidence_id": evidence_id})
         if len(results) == 5:
             break
-    mode = "hybrid" if words and semantic else "lexical_only"
+    mode = "hybrid" if lexical and semantic else "semantic_only" if semantic else "lexical_only"
     return {"mode": mode, "results": results}

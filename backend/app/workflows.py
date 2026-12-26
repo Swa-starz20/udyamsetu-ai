@@ -52,7 +52,8 @@ INSTRUCTIONS = {
         "Extract only supplied synthetic information. Required fields: broad state, rural/urban/semi_urban, "
         "skills, experience, capital INR, interests, resources, hours per week and constraints. "
         "Use the requested language code. When information is missing ask one concise question covering the gaps. "
-        "Return a complete profile or one follow-up question; never infer a missing answer.",
+        "Return both keys. For a complete profile set question to null. For a follow-up set profile to null. "
+        "Never infer a missing answer.",
     ),
     "opportunities": (
         Opportunities, "Suggest exactly three viable, distinct venture ideas within the founder's resources and constraints.",
@@ -63,15 +64,22 @@ INSTRUCTIONS = {
     ),
     "artifact": (
         ArtifactText, "Draft the requested launch artifact. Use plain text sections, no URLs or financial figures. "
-        "For compliance, create a checklist of questions to verify with official authorities. Saved finance is appended separately.",
+        "For compliance, create questions to verify with official authorities. For funding, treat product safety, "
+        "nutrition, shelf life and demand as assumptions to validate unless documented in the supplied facts. "
+        "Saved finance is appended separately.",
     ),
     "roadmap": (
         RoadmapPlan, "Build a 30-day launch roadmap covering all seven phases, including a day-30 improvement task. "
-        "Include low-cost actions, measurable outcomes and milestone flags. Cite no specific government benefit or status.",
+        "Include low-cost actions, measurable outcomes and milestone flags. If a reviewed government opportunity "
+        "is supplied, make formalization include reviewing its official evidence and checking current availability. "
+        "Treat obligations as questions to verify. Cite no specific government benefit or eligibility conclusion.",
     ),
     "adapt": (
         RoadmapPlan, "Propose a replacement 30-day roadmap using the current plan and recorded activity; explain the "
-        "consequential changes. Include all seven phases and a day-30 improvement task. Keep actual historical facts unchanged.",
+        "consequential changes. Use the recorded observations to explain at least one change when available. "
+        "If a reviewed government opportunity is supplied, include reviewing its official evidence and checking "
+        "current availability. Treat obligations as questions to verify. Include all seven phases and a day-30 "
+        "improvement task. Keep actual historical facts unchanged.",
     ),
     "assistant": (
         AssistantAnswer, "Answer using the authorized read-only tool result. Give practical next actions and mark uncertainty. "

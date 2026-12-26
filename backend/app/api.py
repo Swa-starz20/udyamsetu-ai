@@ -13,7 +13,7 @@ from .config import settings
 from .db import Artifact, Conversation, FinancialModel, FounderProfile, MarketExperiment, MarketObservation
 from .db import Message, Roadmap, RoadmapTask, SchemeAssessment, Transaction, User, Venture
 from .finance import FinanceInput, amount, simulate
-from .knowledge import AssessmentInput, Scheme, SchemeData, assess, search
+from .knowledge import AssessmentInput, Scheme, SchemeData, assess, effective_availability, search
 from .provider import ProviderError, embedding, review_text
 from .schemas import ArtifactKind, Input, Language, Paragraph, Profile, Short, TransactionInput
 from .workflows import Intent, invoke
@@ -221,7 +221,6 @@ def observe(venture_id: UUID, data: Observation, db: Db, user: Principal):
 def schemes(db: Db, user: Principal, q: str = Query("", max_length=180), geography: str | None = None,
             category: str | None = None, availability: str | None = None):
     if not q.strip():
-        from .knowledge import effective_availability
         output = []
         for row in db.scalars(select(Scheme).where(Scheme.published).order_by(Scheme.id).limit(50)):
             record = SchemeData.model_validate(row.payload)
@@ -396,6 +395,17 @@ def run_context(db, user, venture, data):
                                         for task in current["tasks"]]
         if data.intent == "adapt" and not roadmaps:
             raise HTTPException(409, "roadmap_required")
+    if data.intent in {"roadmap", "adapt"}:
+        # Only attach public evidence, without sending the founder's eligibility answers.
+        for assessment in records(db, SchemeAssessment, venture.id, limit=4):
+            scheme = db.get(Scheme, assessment.payload["scheme_id"])
+            if scheme and scheme.published:
+                record = SchemeData.model_validate(scheme.payload)
+                context["reviewed_opportunity"] = {
+                    "name": record.name, "availability": effective_availability(record),
+                    "evidence_id": record.evidence[0].id,
+                }
+                break
     if data.intent == "artifact":
         context["artifact_kind"] = data.artifact_kind
     if data.intent == "assistant":

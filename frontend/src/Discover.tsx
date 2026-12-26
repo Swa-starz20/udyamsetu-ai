@@ -46,7 +46,7 @@ export function Market({ workspace, flows, refresh }: ModuleProps) {
     <ErrorNote error={error} />
     <div className="notice">{t('AI hypotheses require testing. Founder observations are recorded separately. Independent market evidence is currently unknown.', 'AI परिकल्पनाओं की जाँच करें। संस्थापक के अवलोकन अलग दर्ज होते हैं। स्वतंत्र बाज़ार प्रमाण अभी अज्ञात है।', 'AI गृहीतके तपासणे आवश्यक आहे. संस्थापकाची निरीक्षणे स्वतंत्र नोंदवली जातात. स्वतंत्र बाजार पुरावा अद्याप अज्ञात आहे.')}</div>
     {result && <div className="tiles">{categories.map(([label, values]) => <Card key={label}>
-      <h3>{label}</h3><ul>{values?.map((value, i) => <li key={i}>{value}</li>)}</ul>
+      <h2>{label}</h2><ul>{values?.map((value, i) => <li key={i}>{value}</li>)}</ul>
     </Card>)}</div>}
     <div className="two-col">
       <section className="stack"><h2>{t('Validation experiments', 'सत्यापन प्रयोग', 'पडताळणी प्रयोग')}</h2>
@@ -154,6 +154,7 @@ function SchemeCard({ item, lang, ventureId, assessment, refresh }: {
   const [values, setValues] = useState<Record<string, string>>({})
   const { error, busy, action } = useAction()
   const fields = [...new Set(item.rules.map(rule => rule.field))]
+  const channelVerified = item.application_url && ['OPEN', 'ONGOING_CHANNEL'].includes(item.availability)
   return <Card className="scheme-card">
     <div className="actions"><span className={`pill ${item.availability === 'CLOSED' ? 'warning' : ''}`}>
       <ShieldCheck size={14} aria-hidden />{statusText(t, item.availability)}</span><small className="muted">{item.geography}</small></div>
@@ -163,10 +164,13 @@ function SchemeCard({ item, lang, ventureId, assessment, refresh }: {
       <p>{item.procedure}</p>
       <p>{t('Last reviewed', 'अंतिम समीक्षा', 'शेवटची पडताळणी')} {item.verified_on} · {item.operational}</p>
       {item.documents.length > 0 && <ul>{item.documents.map(doc => <li key={doc}>{doc}</li>)}</ul>}
+      {item.documents.length === 0 && <p>{t('Document requirements have not been verified. Check the official source.', 'दस्तावेज़ों की सूची सत्यापित नहीं है। आधिकारिक स्रोत देखें।', 'कागदपत्रांची यादी पडताळलेली नाही. अधिकृत स्रोत पाहा.')}</p>}
       {item.evidence.map(evidence => <div className="evidence" key={evidence.id}>
         <p>{evidence.summary}</p><External href={evidence.url}>{t('Official source', 'आधिकारिक स्रोत', 'अधिकृत स्रोत')} · {evidence.id}</External>
       </div>)}
-      {item.application_url && item.availability !== 'CLOSED' && <External href={item.application_url}>{t('Official channel', 'आधिकारिक माध्यम', 'अधिकृत मार्ग')}</External>}
+      {channelVerified && item.application_url
+        ? <External href={item.application_url}>{t('Official channel', 'आधिकारिक माध्यम', 'अधिकृत मार्ग')}</External>
+        : <p>{t('No verified application link is available here.', 'यहाँ सत्यापित आवेदन लिंक उपलब्ध नहीं है।', 'येथे पडताळलेला अर्ज दुवा उपलब्ध नाही.')}</p>}
     </details>
     <details><summary>{t('Check known conditions', 'ज्ञात शर्तें जाँचें', 'ज्ञात अटी तपासा')}</summary>
       <form className="stack" onSubmit={e => { e.preventDefault(); void action(async () => {
