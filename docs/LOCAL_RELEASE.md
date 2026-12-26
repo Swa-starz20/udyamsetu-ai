@@ -1,6 +1,6 @@
 # Local release 0.1.0
 
-**Validated application source** `70021f1926522310e810688055515bc9e23b9042`
+**Validated application source and hosted CI commit** `60ea2476a8ae763c98c0670fe9142ccccb2c618d`
 
 **Local entry point** [http://localhost:8080](http://localhost:8080)
 
@@ -10,7 +10,7 @@ The production-style build serves React assets and /api/v1 from FastAPI. Docker 
 
 Follow [Local setup](LOCAL_SETUP.md) from a clean checkout. It covers secret initialization, image build, migration, checkpoint initialization, corpus publication, optional embeddings, readiness, development and backup recovery. Resume normal local use with `docker compose up -d --wait app`. Check `docker compose exec -T app python -m alembic current` if database readiness fails.
 
-Observed release runtime was Python 3.12.16 in the image, PostgreSQL 17.10 and pgvector 0.8.2. The Windows type-check and frontend build used Node 24.24.0, npm 11.21.3 and Vite 8.4.6. The built and tested app image ID was `sha256:48714b7b4f112bbf68e72b7b131061133e8f44dfefaee153f9baea34b069eafc`. Database revision was 0001. A database backup restored into a disposable database and retained 22 schemes, 22 vectors and 75 checkpoints.
+Observed release runtime was Python 3.12.16 in the baseline image, PostgreSQL 17.10 and pgvector 0.8.2. The Windows type-check and frontend build used Node 24.24.0, npm 11.21.3 and Vite 8.4.6. The final built and tested app image ID was `sha256:b37fa20fc630c5ab571f7a52e10192dff6c7ea27237058cced57d6efd6a2459c`. Database revision was 0001. The baseline backup restore retained 22 schemes, 22 vectors and 75 checkpoints.
 
 ## Observed release checks
 
@@ -20,19 +20,20 @@ Observed release runtime was Python 3.12.16 in the image, PostgreSQL 17.10 and p
 - The English/Hindi/Marathi labelled lexical sample reached 12/12 Recall@5. The production hybrid smoke tests used Udyam and MAARG. This is a narrow retrieval sample.
 - A live Marathi founder used all six modules with Gemini 3.1 Flash-Lite. The app stored six launch documents, an approved roadmap adaptation and a recorded synthetic ₹250 sale. A live Hindi extraction paused before storing a profile and resumed after application and database restarts. The founder then confirmed it. See [Evaluation](EVALUATION.md).
 - The owner confirmed Gemini Free tier and billing disabled. The prototype used bounded calls and no paid features.
+- Final regression passed 31 backend tests, a production frontend build, loopback Docker readiness and desktop/mobile axe checks with zero violations on seven screens at both widths. Structured-output validity improved from 15/16 to 16/16 on a separate replay. Hybrid Recall@5 was 12/12. See [Evaluation](EVALUATION.md) for language, funding, roadmap and source evidence.
 
 ## Submission files
 
-- `submission/UdyamSetu-AI-Presentation.pptx` contains 9 validated slides and real local screenshots. SHA-256 `4047051effc1e52876943e48755c4bd791aae8b90ee5c16ac1b5bc6d425a8467`.
+- `submission/UdyamSetu-AI-Presentation.pptx` contains 9 validated slides and real local screenshots. The targeted edits changed text on slides 2, 3 and 9. The deck reopened and all slides rendered. Size 462,060 bytes. SHA-256 `2f2e64186ca1df723989c9127d7f4881d89d51abb4b1fd90fb148e07bee710ec`.
 - `submission/UdyamSetu-AI-Demo.mp4` is a captioned H.264 real-browser recording, 3:37.24 and 4,181,985 bytes. The file passed full decode and frame review. SHA-256 `72be0cf0a1ba8836d5987d9cface4f4fa1d4a086654ee6770674d864d32c4d67`.
 - Media is kept in the local submission directory. The repository includes the source, scripts, screenshots and [submission checklist](../submission/CHECKLIST.md).
 
 ## Remaining verification
 
-Chrome exposed speech recognition and exercised microphone initiation and typed fallback. The synthetic microphone test returned no transcript. Verify live microphone recognition and regional speech accuracy on a supported device. A small reviewed corpus leaves some document requirements and applications unresolved. One early exploratory extraction failed validation. Check private organizer requirements before submission.
+Physical microphone transcription remains **BLOCKED** pending owner-assisted Chrome testing. Typed fallback passed. The saved funding projection matched its source, while a fresh draft's content review awaits the next existing Gemini daily allowance. The 22-record corpus leaves some document requirements and application channels unresolved and the app labels these gaps. Before submission, verify private organizer rules on AI-assisted development, licensing and reviewer access.
 
 ## GitHub Actions
 
-The same engineering checks are configured as a manual workflow. The private repository uses hosted runners only when manually dispatched after confirming included compute. See [GitHub Actions billing](https://docs.github.com/en/actions/concepts/billing-and-usage).
+The single authorized standard Linux workflow passed at `60ea2476a8ae763c98c0670fe9142ccccb2c618d`. Job duration was 1m34s, from 06:52:34 to 06:54:08 UTC. The owner-verified included compute had $11.65 remaining at preflight. The 20-minute job cap at $0.006/min allowed up to $0.12 from included compute. Billing settings stayed as configured. [Run 51911792441](https://github.com/Swa-starz20/udyamsetu-ai/actions/runs/51911792441) and [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
-The source is published on the [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai) with main as default. The initial publication verified commit `0b107a7acc187298ed3186cb6efaecd49d4f592e` against the local branch. The active Actions workflow initially had zero recorded runs.
+The [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai) uses main as default. Changes from `70021f1` to `0b107a7` updated documentation and the CI trigger. Changes to `b660baa` affected documentation only. The targeted fixes and evaluation scripts are in `60ea247`. The following release record commit changes documentation only and preserves the tested application tree.
