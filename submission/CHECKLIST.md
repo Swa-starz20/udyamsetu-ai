@@ -1,6 +1,7 @@
 # GHCI 2027 submission checklist
 
 - Working prototype and release evidence are documented in [Local release](../docs/LOCAL_RELEASE.md).
+- Final English funding verification passed. The saved draft matched all three approved projections and treated shelf life, refrigeration and nutrition as assumptions to validate. Funding approval remains at the funder’s discretion.
 - The nine-slide PowerPoint reopened and rendered successfully.
 - The unchanged captioned H.264 MP4 passed full decode and visual spot checks. It runs 3:37.24 and is 4,181,985 bytes.
 - The owner verified physical Chrome transcription in English, Hindi and Marathi, transcript editing and audible playback. Marathi transcription accuracy needs further review.

@@ -1,6 +1,6 @@
 # Local release 0.1.0
 
-**Validated local application source** `0b390945577e135e4e2689d1aa9c3230f2ea4e1d`
+**Validated release application source** `0b390945577e135e4e2689d1aa9c3230f2ea4e1d`
 
 **Earlier hosted CI commit** `60ea2476a8ae763c98c0670fe9142ccccb2c618d`
 
@@ -39,4 +39,4 @@ The owner confirmed physical microphone transcription in English, Hindi and Mara
 
 The single authorized standard Linux workflow passed at `60ea2476a8ae763c98c0670fe9142ccccb2c618d`. Job duration was 1m34s, from 06:52:34 to 06:54:08 UTC. The owner-verified included compute had $11.65 remaining at preflight. The 20-minute job cap at $0.006/min allowed up to $0.12 from included compute. Billing settings stayed as configured. [Run 51911792441](https://github.com/Swa-starz20/udyamsetu-ai/actions/runs/51911792441) and [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
-The [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai) uses main as default. The latest previously verified remote checkpoint is `b128001ba1e5eaf78fd9d7e5daaf4dafd3475fec`. The post-reset correction and its records are local. Hosted CI and the full suites were left at the prior release checkpoint.
+The [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai) uses `main` as default. The corrected source and the English funding verification are recorded in release history. The prior hosted CI result above applies to `60ea247`. A final hosted run on the corrected source requires separate owner authorization and confirmed included compute.
