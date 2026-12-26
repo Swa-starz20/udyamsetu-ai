@@ -1,6 +1,8 @@
 # Local release 0.1.0
 
-**Validated application source and hosted CI commit** `60ea2476a8ae763c98c0670fe9142ccccb2c618d`
+**Validated local application source** `0b390945577e135e4e2689d1aa9c3230f2ea4e1d`
+
+**Earlier hosted CI commit** `60ea2476a8ae763c98c0670fe9142ccccb2c618d`
 
 **Local entry point** [http://localhost:8080](http://localhost:8080)
 
@@ -10,7 +12,7 @@ The production-style build serves React assets and /api/v1 from FastAPI. Docker 
 
 Follow [Local setup](LOCAL_SETUP.md) from a clean checkout. It covers secret initialization, image build, migration, checkpoint initialization, corpus publication, optional embeddings, readiness, development and backup recovery. Resume normal local use with `docker compose up -d --wait app`. Check `docker compose exec -T app python -m alembic current` if database readiness fails.
 
-Observed release runtime was Python 3.12.16 in the baseline image, PostgreSQL 17.10 and pgvector 0.8.2. The Windows type-check and frontend build used Node 24.24.0, npm 11.21.3 and Vite 8.4.6. The final built and tested app image ID was `sha256:b37fa20fc630c5ab571f7a52e10192dff6c7ea27237058cced57d6efd6a2459c`. Database revision was 0001. The baseline backup restore retained 22 schemes, 22 vectors and 75 checkpoints.
+Observed release runtime was Python 3.12.16 in the baseline image, PostgreSQL 17.10 and pgvector 0.8.2. The Windows type-check and frontend build used Node 24.24.0, npm 11.21.3 and Vite 8.4.6. The current local image ID is `sha256:329aae88fcfcbf4b5d36c399720d96d89ee1f52300f3f07ec964a822d40bc584`. Database revision was 0001. The baseline backup restore retained 22 schemes, 22 vectors and 75 checkpoints.
 
 ## Observed release checks
 
@@ -21,6 +23,7 @@ Observed release runtime was Python 3.12.16 in the baseline image, PostgreSQL 17
 - A live Marathi founder used all six modules with Gemini 3.1 Flash-Lite. The app stored six launch documents, an approved roadmap adaptation and a recorded synthetic ₹250 sale. A live Hindi extraction paused before storing a profile and resumed after application and database restarts. The founder then confirmed it. See [Evaluation](EVALUATION.md).
 - The owner confirmed Gemini Free tier and billing disabled. The prototype used bounded calls and no paid features.
 - Final regression passed 31 backend tests, a production frontend build, loopback Docker readiness and desktop/mobile axe checks with zero violations on seven screens at both widths. Structured-output validity improved from 15/16 to 16/16 on a separate replay. Hybrid Recall@5 was 12/12. See [Evaluation](EVALUATION.md) for language, funding, roadmap and source evidence.
+- Post-reset English funding verification passed after a scoped correction and four focused tests. The fresh saved draft was retrieved after a new sign-in. The approved scenario matched exactly and the narrative treats shelf life and nutrition as assumptions requiring validation. Funding approval remains at the funder’s discretion.
 
 ## Submission files
 
@@ -30,10 +33,10 @@ Observed release runtime was Python 3.12.16 in the baseline image, PostgreSQL 17
 
 ## Remaining verification
 
-The owner confirmed physical microphone transcription in English, Hindi and Marathi and audible Read aloud playback in Chrome on Windows 11. The transcript was editable before sending and typed fallback passed in earlier testing. Marathi transcription accuracy needs further review. The saved funding projection matched its source, while a fresh draft's content review awaits the next existing Gemini daily allowance. The 22-record corpus leaves some document requirements and application channels unresolved and the app labels these gaps. Before submission, verify private organizer rules on AI-assisted development, licensing and reviewer access.
+The owner confirmed physical microphone transcription in English, Hindi and Marathi and audible Read aloud playback in Chrome on Windows 11. The transcript was editable before sending and typed fallback passed in earlier testing. Marathi transcription accuracy remains browser- and device-dependent. The 22-record corpus leaves some document requirements and application channels unresolved and the app labels these gaps. Before submission, verify private organizer rules on AI-assisted development, licensing and reviewer access.
 
 ## GitHub Actions
 
 The single authorized standard Linux workflow passed at `60ea2476a8ae763c98c0670fe9142ccccb2c618d`. Job duration was 1m34s, from 06:52:34 to 06:54:08 UTC. The owner-verified included compute had $11.65 remaining at preflight. The 20-minute job cap at $0.006/min allowed up to $0.12 from included compute. Billing settings stayed as configured. [Run 51911792441](https://github.com/Swa-starz20/udyamsetu-ai/actions/runs/51911792441) and [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions).
 
-The [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai) uses main as default. Changes from `70021f1` to `0b107a7` updated documentation and the CI trigger. Changes to `b660baa` affected documentation only. The targeted fixes and evaluation scripts are in `60ea247`. The following release record commit changes documentation only and preserves the tested application tree.
+The [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai) uses main as default. The latest previously verified remote checkpoint is `b128001ba1e5eaf78fd9d7e5daaf4dafd3475fec`. The post-reset correction and its records are local. Hosted CI and the full suites were left at the prior release checkpoint.

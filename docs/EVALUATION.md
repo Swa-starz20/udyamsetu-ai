@@ -28,3 +28,10 @@ The lexical path scored 12/12 Recall@5 (100%) on the small curated benchmark. Th
 ## Cost and privacy
 
 The owner verified Free tier with billing disabled and authorized synthetic-only live testing. This application reserved a combined maximum of 7 calls/minute and 75/day with 45/day per caller and a 22,000-token minute reservation. Reported quota events reflect conservative application limits or provider throttling. No paid provider feature was used.
+
+## Post-reset English funding verification
+
+- The Pacific-day counter had reset to 0/75 on 26 December 2026. The first English draft saved all three correct projections but contradicted its own assumptions section by saying the product eliminated the need for refrigeration. An intermediate regression returned HTTP 502 and saved no replacement.
+- The correction scopes the English funding narrative and keeps unsupported product claims and funding decisions in a separate, application-authored assumptions section. Four focused tests passed.
+- **PASS** The corrected live draft `8bf06d3a-99fe-4b1a-8c64-20225d2f1753` saved at 16:58:43 UTC and was retrieved after a new login. Its approved realistic model `b3ecc77e-19c9-412b-8d8a-86924f122685` matched revenue of ₹14,500.00, operating profit of ₹4,940.00 and closing cash of ₹27,820.00 exactly. The narrative was reviewed. Shelf life, food safety and refrigeration require testing, nutrition claims require verification, and funding depends on the funder’s independent decision.
+- Marathi transcription accuracy remains browser- and device-dependent. The owner’s earlier functional transcription and playback verification still applies.
