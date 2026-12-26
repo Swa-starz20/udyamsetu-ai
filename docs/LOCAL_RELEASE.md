@@ -24,13 +24,13 @@ Observed release runtime was Python 3.12.16 in the baseline image, PostgreSQL 17
 
 ## Submission files
 
-- `submission/UdyamSetu-AI-Presentation.pptx` contains 9 validated slides and real local screenshots. The targeted edits changed text on slides 2, 3 and 9. The deck reopened and all slides rendered. Size 462,060 bytes. SHA-256 `2f2e64186ca1df723989c9127d7f4881d89d51abb4b1fd90fb148e07bee710ec`.
+- `submission/UdyamSetu-AI-Presentation.pptx` contains 9 validated slides and real local screenshots. The targeted edits changed text on slides 2, 3 and 9. The deck reopened and all slides rendered. Size 462,070 bytes. SHA-256 `39d5b150637d2ea69d7c5762fd119d8c9ccebd864afec1807b5814cdbae6d42b`.
 - `submission/UdyamSetu-AI-Demo.mp4` is a captioned H.264 real-browser recording, 3:37.24 and 4,181,985 bytes. The file passed full decode and frame review. SHA-256 `72be0cf0a1ba8836d5987d9cface4f4fa1d4a086654ee6770674d864d32c4d67`.
 - Media is kept in the local submission directory. The repository includes the source, scripts, screenshots and [submission checklist](../submission/CHECKLIST.md).
 
 ## Remaining verification
 
-Physical microphone transcription remains **BLOCKED** pending owner-assisted Chrome testing. Typed fallback passed. The saved funding projection matched its source, while a fresh draft's content review awaits the next existing Gemini daily allowance. The 22-record corpus leaves some document requirements and application channels unresolved and the app labels these gaps. Before submission, verify private organizer rules on AI-assisted development, licensing and reviewer access.
+The owner confirmed physical microphone transcription in English, Hindi and Marathi and audible Read aloud playback in Chrome on Windows 11. The transcript was editable before sending and typed fallback passed in earlier testing. Marathi transcription accuracy needs further review. The saved funding projection matched its source, while a fresh draft's content review awaits the next existing Gemini daily allowance. The 22-record corpus leaves some document requirements and application channels unresolved and the app labels these gaps. Before submission, verify private organizer rules on AI-assisted development, licensing and reviewer access.
 
 ## GitHub Actions
 

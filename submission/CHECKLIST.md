@@ -3,6 +3,7 @@
 - Working prototype and release evidence are documented in [Local release](../docs/LOCAL_RELEASE.md).
 - The nine-slide PowerPoint reopened and rendered successfully.
 - The unchanged captioned H.264 MP4 passed full decode and visual spot checks. It runs 3:37.24 and is 4,181,985 bytes.
+- The owner verified physical Chrome transcription in English, Hindi and Marathi, transcript editing and audible playback. Marathi transcription accuracy needs further review.
 - Source is available in the [private GitHub repository](https://github.com/Swa-starz20/udyamsetu-ai). Reviewer access depends on the organizer’s requirements.
 - Public application hosting is deferred.
 - Submission requires explicit owner authorization.
